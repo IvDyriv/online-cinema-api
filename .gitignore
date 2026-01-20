@@ -1,0 +1,19 @@
+# venv
+.venv/
+
+# python cache
+__pycache__/
+*.py[cod]
+
+# pytest / coverage
+.coverage
+htmlcov/
+.coverage.*
+.pytest_cache/
+
+# IDE
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
