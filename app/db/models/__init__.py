@@ -1,3 +1,4 @@
-from app.db.models.user_group import UserGroup, UserGroupEnum
+from app.db.models.user_group import UserGroup
+from app.db.models.user import User
 
-__all__ = ["UserGroup", "UserGroupEnum"]
+__all__ = ["UserGroup", "User"]
