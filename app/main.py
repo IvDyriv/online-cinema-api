@@ -1,5 +1,9 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from pydantic import BaseModel
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.db.session import get_db
 
 app = FastAPI(
     title="Online Cinema API",
@@ -10,10 +14,12 @@ app = FastAPI(
 class HealthResponse(BaseModel):
     status: str
 
-@app.get(
-    "/health",
-    response_model=HealthResponse,
-    summary="Health check",
-)
+@app.get("/health", response_model=HealthResponse, summary="Health check")
 async def health_check():
     return {"status": "ok"}
+
+@app.get("/health/db", response_model=HealthResponse, summary="Database health check")
+async def db_health_check(db: AsyncSession = Depends(get_db)):
+    await db.execute(text("SELECT 1"))
+    return {"status": "ok"}
+
