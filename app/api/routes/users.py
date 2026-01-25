@@ -9,12 +9,11 @@ from app.db.models.user_group import UserGroup
 from app.schemas.users import UserCreate, UserRead, UserUpdate
 from app.security.passwords import hash_password
 
-router = APIRouter(prefix="/users", tags=["users"])
+router = APIRouter()
 
 
 @router.post("/", response_model=UserRead, status_code=status.HTTP_201_CREATED)
 async def create_user(payload: UserCreate, db: AsyncSession = Depends(get_db)):
-    # перевірка групи
     group = await db.scalar(select(UserGroup).where(UserGroup.id == payload.group_id))
     if group is None:
         raise HTTPException(status_code=400, detail="User group with this id does not exist")
