@@ -18,3 +18,17 @@ class LogoutRequest(BaseModel):
 
 class MessageResponse(BaseModel):
     message: str
+
+class RegisterRequest(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=6)
+
+class ActivateRequest(BaseModel):
+    token: str = Field(min_length=10)
+
+class ResendActivationRequest(BaseModel):
+    email: EmailStr
+
+class ActivationTokenResponse(BaseModel):
+    activation_token: str
+    message: str ="Activation token created"

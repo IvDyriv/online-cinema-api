@@ -22,3 +22,6 @@ def decode_token(token: str, secret_key: str) -> dict:
 
 def create_refresh_token() -> str:
     return secrets.token_urlsafe(48)
+
+def create_activation_token() -> str:
+    return secrets.token_urlsafe(48)
