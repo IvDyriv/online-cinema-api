@@ -17,3 +17,10 @@ class User(Base):
     @property
     def role(self):
         return self.group.name if self.group else None
+
+    refresh_tokens = relationship(
+        "RefreshToken",
+        back_populates="user",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )

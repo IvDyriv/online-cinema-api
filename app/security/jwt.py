@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
 from jose import jwt, JWTError
+import secrets
 
 ALGORITHM = "HS256"
 
@@ -17,3 +18,7 @@ def decode_token(token: str, secret_key: str) -> dict:
         return jwt.decode(token, secret_key, algorithms=[ALGORITHM])
     except JWTError:
         raise ValueError("Invalid token")
+
+
+def create_refresh_token() -> str:
+    return secrets.token_urlsafe(48)
