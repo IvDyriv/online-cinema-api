@@ -109,6 +109,14 @@ PostgreSQL database
 🧪 Testing & Validation
 Database health check endpoint
 
+ 📦 Installation
+```
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
 🧠 Notes
 
 This project was implemented as part of a portfolio assignment, where the requirement was to select and implement 6–8 core features of an Online Cinema system.
